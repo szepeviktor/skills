@@ -164,7 +164,6 @@ The `DatabaseMigrations` trait will run your database migrations before each tes
 <?php
 
 use Illuminate\Foundation\Testing\DatabaseMigrations;
-use Laravel\Dusk\Browser;
 
 pest()->use(DatabaseMigrations::class);
 
@@ -200,7 +199,6 @@ The `DatabaseTruncation` trait will migrate your database on the first test in o
 <?php
 
 use Illuminate\Foundation\Testing\DatabaseTruncation;
-use Laravel\Dusk\Browser;
 
 pest()->use(DatabaseTruncation::class);
 
@@ -358,7 +356,6 @@ To get started, let's write a test that verifies we can log into our application
 
 use App\Models\User;
 use Illuminate\Foundation\Testing\DatabaseMigrations;
-use Laravel\Dusk\Browser;
 
 pest()->use(DatabaseMigrations::class);
 
@@ -994,6 +991,13 @@ The `controlClick` method may be used to simulate the `ctrl+click` event within 
 $browser->controlClick();
 
 $browser->controlClick('.selector');
+```
+
+The `clickWhenVisible` or `clickWhenEnabled` method may be used to wait for an element to be ready before clicking it exactly once:
+
+```php
+$browser->clickWhenVisible('@save-button');
+$browser->clickWhenEnabled('@submit-button');
 ```
 
 <a name="mouseover"></a>
@@ -1999,7 +2003,7 @@ $browser->assertAriaAttribute($selector, $attribute, $value);
 For example, given the markup `<button aria-label="Add"></button>`, you may assert against the `aria-label` attribute like so:
 
 ```php
-$browser->assertAriaAttribute('button', 'label', 'Add')
+$browser->assertAriaAttribute('button', 'label', 'Add');
 ```
 
 <a name="assert-data-attribute"></a>
@@ -2011,10 +2015,10 @@ Assert that the element matching the given selector has the given value in the p
 $browser->assertDataAttribute($selector, $attribute, $value);
 ```
 
-For example, given the markup `<tr id="row-1" data-content="attendees"></tr>`, you may assert against the `data-label` attribute like so:
+For example, given the markup `<tr id="row-1" data-content="attendees"></tr>`, you may assert against the `data-content` attribute like so:
 
 ```php
-$browser->assertDataAttribute('#row-1', 'content', 'attendees')
+$browser->assertDataAttribute('#row-1', 'content', 'attendees');
 ```
 
 <a name="assert-visible"></a>
@@ -2474,7 +2478,6 @@ Once the component has been defined, we can easily select a date within the date
 <?php
 
 use Illuminate\Foundation\Testing\DatabaseMigrations;
-use Laravel\Dusk\Browser;
 use Tests\Browser\Components\DatePicker;
 
 pest()->use(DatabaseMigrations::class);

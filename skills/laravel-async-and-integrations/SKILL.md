@@ -70,6 +70,7 @@ Check these files when relevant:
 - `mail.md`
 - `notifications.md`
 - `filesystem.md`
+- `images.md`
 - `http-client.md`
 - `scheduling.md`
 - `processes.md`

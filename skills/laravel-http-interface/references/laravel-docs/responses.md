@@ -12,6 +12,7 @@
 - [Other Response Types](#other-response-types)
     - [View Responses](#view-responses)
     - [JSON Responses](#json-responses)
+    - [Markdown Responses](#markdown-responses)
     - [File Downloads](#file-downloads)
     - [File Responses](#file-responses)
 - [Streamed Responses](#streamed-responses)
@@ -107,7 +108,7 @@ return response($content)->withoutHeader(['X-Debug', 'X-Powered-By']);
 <a name="cache-control-middleware"></a>
 #### Cache Control Middleware
 
-Laravel includes a `cache.headers` middleware, which may be used to quickly set the `Cache-Control` header for a group of routes. Directives should be provided using the "snake case" equivalent of the corresponding cache-control directive and should be separated by a semicolon. If `etag` is specified in the list of directives, an MD5 hash of the response content will automatically be set as the ETag identifier:
+Laravel includes a `cache.headers` middleware, which may be used to quickly set the `Cache-Control` header for a group of routes. Directives should be provided using the "snake case" equivalent of the corresponding cache-control directive and should be separated by a semicolon. If `etag` is specified in the list of directives, an xxh128 hash of the response content will automatically be set as the ETag identifier:
 
 ```php
 Route::middleware('cache.headers:public;max_age=30;s_maxage=300;stale_while_revalidate=600;etag')->group(function () {
@@ -162,10 +163,16 @@ return response('Hello World')->cookie($cookie);
 <a name="expiring-cookies-early"></a>
 #### Expiring Cookies Early
 
-You may remove a cookie by expiring it via the `withoutCookie` method of an outgoing response:
+You may remove a cookie by expiring it via the `withoutCookie` or `withoutCookies` method of an outgoing response:
 
 ```php
 return response('Hello World')->withoutCookie('name');
+
+return response('Hello World')->withoutCookies([
+    'name',
+    'email',
+    'preferences',
+]);
 ```
 
 If you do not yet have an instance of the outgoing response, you may use the `Cookie` facade's `expire` method to expire a cookie:
@@ -347,6 +354,21 @@ If you would like to create a JSONP response, you may use the `json` method in c
 return response()
     ->json(['name' => 'Abigail', 'state' => 'CA'])
     ->withCallback($request->input('callback'));
+```
+
+<a name="markdown-responses"></a>
+### Markdown Responses
+
+The `markdown` method may be used to return Markdown content with the `Content-Type` header set to `text/markdown`:
+
+```php
+return response()->markdown("# Hello\n\nWorld");
+```
+
+You may pass a custom HTTP status code and an array of additional headers as the second and third arguments:
+
+```php
+return response()->markdown('# Not Found', 404, ['X-Custom-Header' => 'Value']);
 ```
 
 <a name="file-downloads"></a>

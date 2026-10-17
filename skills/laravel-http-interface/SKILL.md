@@ -65,6 +65,7 @@ Check these files when relevant:
 - `session.md`
 - `views.md`
 - `blade.md`
+- `head.md`
 - `context.md` if request context or request-scoped concerns matter
 
 If the repository behavior differs from default Laravel conventions, say so explicitly.
