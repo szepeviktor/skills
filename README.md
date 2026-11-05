@@ -147,6 +147,38 @@ See the [skill workflow](skills/wp-autoload-audit/SKILL.md),
 [source review guidance](skills/wp-autoload-audit/references/code-review.md), and
 [measurement limits](skills/wp-autoload-audit/references/measurement.md).
 
+### `wp-incident-response`
+
+Investigate and recover a compromised WordPress or WooCommerce site, including
+unauthorized accounts, injected content, webshells, and stolen credentials.
+
+Use it for:
+
+- reconstructing an evidence-backed incident timeline and possible entry point
+- investigating persistence in files, configuration, scheduled tasks, and the DB
+- reviewing sessions, application passwords, SSO, and WooCommerce API access
+- planning authorized containment, cleanup, credential revocation, and recovery
+- checking affected integrations and recording remaining evidence gaps
+
+Example requests:
+
+```text
+Use $wp-incident-response to investigate this suspected compromise using read-only evidence collection.
+Use $wp-incident-response to review these logs and suspicious files and build an incident timeline.
+Use $wp-incident-response to prepare a recovery plan that preserves evidence and checks WooCommerce integration dependencies.
+```
+
+Investigation begins with read-only collection unless changes are already
+authorized. Available host access, logs, backups, and trusted package sources
+determine coverage. WordPress bootstrap can execute compromised code, even with
+plugins and themes skipped. Cleanup, credential changes, integration calls, and
+reopening must stay within the user's authorized scope. This skill is intended
+for incident response rather than routine plugin audits or general hardening.
+
+See the [skill workflow](skills/wp-incident-response/SKILL.md),
+[investigation checklist](skills/wp-incident-response/references/investigation.md),
+and [recovery guidance](skills/wp-incident-response/references/recovery.md).
+
 ### `wp-plugin-compatibility-check`
 
 WordPress plugin compatibility auditing across core, PHP, themes, WooCommerce,
@@ -208,6 +240,7 @@ $skill-installer install https://github.com/szepeviktor/skills/tree/master/skill
 $skill-installer install https://github.com/szepeviktor/skills/tree/master/skills/laravel-testing-and-quality
 $skill-installer install https://github.com/szepeviktor/skills/tree/master/skills/typos-triage
 $skill-installer install https://github.com/szepeviktor/skills/tree/master/skills/wp-autoload-audit
+$skill-installer install https://github.com/szepeviktor/skills/tree/master/skills/wp-incident-response
 $skill-installer install https://github.com/szepeviktor/skills/tree/master/skills/wp-plugin-compatibility-check
 $skill-installer install https://github.com/szepeviktor/skills/tree/master/skills/wp-plugin-woes-audit
 $skill-installer install https://github.com/szepeviktor/skills/tree/master/skills/wp-plugin-structure-guardrails
