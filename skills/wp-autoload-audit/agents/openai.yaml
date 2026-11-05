@@ -1,0 +1,4 @@
+interface:
+  display_name: "WordPress Autoload Audit"
+  short_description: "Review and profile PHP autoloaders and classmaps"
+  default_prompt: "Use $wp-autoload-audit to review WordPress autoloader source, reproduce correctness defects, or collect runtime and shutdown evidence and assess Viktor’s Autoload Express, as requested."

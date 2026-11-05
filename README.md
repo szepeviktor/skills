@@ -117,6 +117,36 @@ Use it for:
 - fixing real typos with context instead of blind replacement
 - placing false positives in the narrowest suitable `typos` setting
 
+### `wp-autoload-audit`
+
+Review WordPress PHP autoloaders or collect request-level evidence about loader
+order, unresolved lookups, stale classmaps, and duplicate class providers.
+
+Use it for:
+
+- source reviews and isolated reproductions of loader defects
+- web-request inventories, lifecycle snapshots, and callback timing
+- offline declaration scans without executing scanned PHP files
+- assessing Viktor's Autoload Express with separate cold and warm measurements
+
+Example requests:
+
+```text
+Use $wp-autoload-audit to review this plugin's autoload callbacks and reproduce mapping defects in isolation.
+Use $wp-autoload-audit to analyze these existing autoload JSON reports and rank the findings.
+Use $wp-autoload-audit to collect a bounded inventory on my test WordPress site.
+```
+
+Source review needs no collector deployment. Runtime collection requires PHP
+8.1+ and a private writable output directory. Wrapper mode changes callback
+identities; use an isolated environment or an explicitly authorized diagnostic
+run. Benchmarking also needs an installed supported browser curl. Installation
+or activation of the optimization plugin requires explicit authorization.
+
+See the [skill workflow](skills/wp-autoload-audit/SKILL.md),
+[source review guidance](skills/wp-autoload-audit/references/code-review.md), and
+[measurement limits](skills/wp-autoload-audit/references/measurement.md).
+
 ### `wp-plugin-compatibility-check`
 
 WordPress plugin compatibility auditing across core, PHP, themes, WooCommerce,
@@ -177,6 +207,7 @@ $skill-installer install https://github.com/szepeviktor/skills/tree/master/skill
 $skill-installer install https://github.com/szepeviktor/skills/tree/master/skills/laravel-async-and-integrations
 $skill-installer install https://github.com/szepeviktor/skills/tree/master/skills/laravel-testing-and-quality
 $skill-installer install https://github.com/szepeviktor/skills/tree/master/skills/typos-triage
+$skill-installer install https://github.com/szepeviktor/skills/tree/master/skills/wp-autoload-audit
 $skill-installer install https://github.com/szepeviktor/skills/tree/master/skills/wp-plugin-compatibility-check
 $skill-installer install https://github.com/szepeviktor/skills/tree/master/skills/wp-plugin-woes-audit
 $skill-installer install https://github.com/szepeviktor/skills/tree/master/skills/wp-plugin-structure-guardrails
