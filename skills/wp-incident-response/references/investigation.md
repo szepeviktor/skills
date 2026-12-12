@@ -2,12 +2,16 @@
 
 Use only the sections relevant to the current incident, but maintain a coverage record for all surfaces. Suggested fields: surface, evidence/source, finding, confidence, access limitation, next action. Prefer targeted queries and excerpts to whole-file or whole-database dumps.
 
+Bound collection by account, indicator, time window, row count and output size. Prefer counts and selected metadata to complete user lists or raw session records. Redact passwords, tokens, session identifiers and other secrets before tool output is emitted. Narrow or paginate large results so evidence is not silently truncated.
+
 ## 1. Establish context and preserve chronology
 
 - Discover actual document root, account home, shared hosting relationships, web server, PHP runtime/SAPI, database/schema prefix, WordPress/WooCommerce versions, multisite status, maintenance mechanism, and relevant backups. Do not assume `wp_`, a PHP version, or a local CLI tool exists remotely.
 - Identify access/error logs, rotated archives, PHP errors, SSH/control-panel authentication, WAF/security-plugin events, WooCommerce logs, mail/provider logs, and available audit trails. Record retention gaps and rotation boundaries.
 - Normalize UTC, access-log offsets, WordPress timezone, DB date fields, and provider times. Preserve original timestamps alongside conversions. File mtime is mutable; DB table CREATE_TIME can reflect restore/rebuild. Neither independently establishes entry time.
 - Correlate login responses/redirects with account session records, authenticated admin requests, plugin upload/activation, nonce use, REST user creation, application-password activity, and subsequent file requests. A 200/302 alone does not prove login or identify the user. Session metadata helps attribution but is attacker-modifiable.
+- Work backward from the first confirmed attacker action to earlier authentication requests. Correlate attempts both per IP and across multiple IPs. Separate the first observed attempt from the total observed attempt count; state retention gaps and missing POST-body limits rather than implying complete coverage.
+- For installation performed with administrator access, reconstruct the supported sequence: login, nonce acquisition, REST actions, application-password creation/use, plugin upload, activation, file-manager use and webshell access. These are possible stages, not an assumed sequence. A plugin used after administrator access is not automatically a vulnerable entry point.
 - User IDs and registration dates do not by themselves prove an account is new or malicious. Distinguish existing accounts, duplicate/lookalike usernames, email changes, and new accounts using historical backups/logs when available. Do not infer identity solely from an email-shaped username.
 - Track IP, user agent, account ID, endpoint, status, and time; an IP or user-agent match is corroboration, not identity proof. Redact credentials from query strings and headers before presenting log excerpts.
 - Look for order/customer exports, paginated API retrieval, backups/config downloads, content creation, and credential/permission changes. Access logs generally do not show request bodies; explain what cannot be reconstructed.
@@ -25,6 +29,7 @@ Use only the sections relevant to the current incident, but maintain a coverage 
 - Search focused time windows and known indicators, then broaden when evidence warrants it. Include `.php`, `.phtml`, `.phpN`, extensionless files, misleading image names, and PHP code in unexpected locations. Decode suspicious data only as inert data; do not evaluate it or fetch remote payloads.
 - Trace suspicious entry points to how they are reached: auto-prepend, include, plugin activation, MU loading, scheduled task, web request, or DB hook. Static indicators such as eval/base64/hex/XOR are leads; legitimate libraries can match them.
 - Compare core to the exact release/locale and repository plugins to the installed version's trusted checksums. Where tools execute WP code or create caches, use an authorized environment or offline trusted package comparison instead. Record skipped/unavailable packages: private, premium, custom plugins and themes require trusted originals. A checksum failure is a difference to explain; a pass does not cover uploads, configuration or DB content.
+- Establish plugin provenance from trusted files for the exact version, correlated installation events, and static inspection of added endpoints and embedded payloads. An official-looking name or plugin header does not prove authenticity.
 - Do not label a hosting MU plugin, signed remote administration endpoint, SSO bridge, or custom deployment hook malicious from its name alone. Inspect its provenance, authorization/signature validation, key ownership, exposure, and evidence of use. Conversely, a familiar filename is not proof of legitimacy.
 - Read malicious code for secondary persistence: recreated users/app passwords, hidden includes, DB inserts, restored plugins, alternate webshell locations, scheduled callbacks, and remote update URLs. Never activate recovered malware to observe behavior.
 
@@ -52,6 +57,7 @@ Use only the sections relevant to the current incident, but maintain a coverage 
 
 ## 5. Users and independent authentication paths
 
+- Map all applicable entry paths: wp-login.php, WooCommerce /my-account/, custom login pages, XML-RPC, application passwords, SSO and remote administration. For each path, verify the actual coverage of CAPTCHA, two-factor authentication and rate limiting from configuration/code and available evidence. Protection on one login page does not establish protection on other paths.
 - Inventory users with ID, login, email, registration date, roles/capabilities, multisite super-admin status, and unexpected per-site capability meta. Validate privileged role definitions and user-specific capabilities; role labels alone are insufficient. Compare against legitimate business accounts without deleting ownership/history prematurely.
 - Review password-reset access, reset-key metadata, administrator email and compromised mailboxes. Distinguish login passwords from app passwords, REST consumer keys, SSO tokens and one-time login links.
 - Inspect WP_Session_Tokens metadata and actual sessions without exposing token material. A session row may be empty or expired. Preserve useful session attribution before revocation if authorized.

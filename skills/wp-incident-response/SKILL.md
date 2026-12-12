@@ -22,6 +22,8 @@ Use [references/investigation.md](references/investigation.md) for evidence coll
 
 Start with access/error/authentication logs and correlate successful logins, session metadata, admin actions, uploads, REST calls, and file changes. Include rotated/compressed logs. Normalize time zones before sequencing events. Identify the earliest supported access, the account or credential involved, persistence, subsequent actions, and possible data access. Distinguish an authenticated takeover from a demonstrated software exploit; the origin of a stolen password may remain unknown.
 
+Separate proven account use, probable password use, and the unknown means of obtaining access. A successful login alone does not prove password theft; do not exclude an earlier authentication bypass without evidence.
+
 Cover server/PHP configuration, filesystem and scheduled tasks, options and content, users and all authentication paths, WooCommerce API keys and webhook ownership, outbound provider credentials, and database tables/events/routines/triggers. Finding one webshell does not close the investigation.
 
 ## Recover and verify
