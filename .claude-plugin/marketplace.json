@@ -26,6 +26,12 @@
             "version": "1.0.0"
         },
         {
+            "name": "english-article-proofreader",
+            "source": "./skills/english-article-proofreader",
+            "description": "Proofreads English articles for language, clarity, consistency, structure, and citation issues.",
+            "version": "1.0.0"
+        },
+        {
             "name": "wp-plugin-compatibility-check",
             "source": "./skills/wp-plugin-compatibility-check",
             "description": "Audits WordPress plugin compatibility across core, PHP, themes, WooCommerce, and active plugin integrations.",

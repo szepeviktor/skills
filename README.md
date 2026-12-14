@@ -44,6 +44,14 @@ Use it for:
 - multilingual consent message and policy-link checks
 - desktop and mobile consent modal integrity
 
+### `english-article-proofreader`
+
+Proofread English articles for grammar, spelling, punctuation, clarity,
+consistency, structure, and citation issues without fact-checking or debating
+the author's opinions.
+
+See the [skill workflow](skills/english-article-proofreader/SKILL.md).
+
 ### `laravel-principal-engineer`
 
 Front-door Laravel guidance for broad, ambiguous, or cross-cutting work.
@@ -230,6 +238,7 @@ Point Codex at the skill directory:
 $skill-installer install https://github.com/szepeviktor/skills/tree/master/skills/business-owner-review
 $skill-installer install https://github.com/szepeviktor/skills/tree/master/skills/auto-anush
 $skill-installer install https://github.com/szepeviktor/skills/tree/master/skills/consent-management-audit
+$skill-installer install https://github.com/szepeviktor/skills/tree/master/skills/english-article-proofreader
 $skill-installer install https://github.com/szepeviktor/skills/tree/master/skills/laravel-principal-engineer
 $skill-installer install https://github.com/szepeviktor/skills/tree/master/skills/larastan-preflight-reviewer
 $skill-installer install https://github.com/szepeviktor/skills/tree/master/skills/laravel-http-interface
@@ -253,6 +262,7 @@ For Claude Code:
 /plugin install business-owner-review@szepeviktor-skills
 /plugin install auto-anush@szepeviktor-skills
 /plugin install consent-management-audit@szepeviktor-skills
+/plugin install english-article-proofreader@szepeviktor-skills
 /plugin install laravel-principal-engineer@szepeviktor-skills
 /plugin install larastan-preflight-reviewer@szepeviktor-skills
 /plugin install laravel-http-interface@szepeviktor-skills

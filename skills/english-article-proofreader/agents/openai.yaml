@@ -1,0 +1,4 @@
+interface:
+  display_name: "Article Proofreader"
+  short_description: "Proofread English articles in English"
+  default_prompt: "Use $english-article-proofreader to review this English article in English and list concrete editorial issues."
