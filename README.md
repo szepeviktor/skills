@@ -4,6 +4,11 @@ My agent skills for Claude Code, OpenAI Codex and other compatible AI agents.
 
 ## Available skills
 
+### `karpathy-guidelines`
+
+Guidelines for writing and reviewing code with clear assumptions, simple solutions,
+focused changes, and verifiable results.
+
 ### `business-owner-review`
 
 Review web apps, SaaS products, ecommerce sites, client portals, admin panels,
@@ -235,6 +240,7 @@ The skill prioritizes these structural guardrails:
 Point Codex at the skill directory:
 
 ```text
+$skill-installer install https://github.com/szepeviktor/skills/tree/master/skills/karpathy-guidelines
 $skill-installer install https://github.com/szepeviktor/skills/tree/master/skills/business-owner-review
 $skill-installer install https://github.com/szepeviktor/skills/tree/master/skills/auto-anush
 $skill-installer install https://github.com/szepeviktor/skills/tree/master/skills/consent-management-audit
@@ -259,6 +265,7 @@ For Claude Code:
 
 ```text
 /plugin marketplace add szepeviktor/skills
+/plugin install karpathy-guidelines@szepeviktor-skills
 /plugin install business-owner-review@szepeviktor-skills
 /plugin install auto-anush@szepeviktor-skills
 /plugin install consent-management-audit@szepeviktor-skills

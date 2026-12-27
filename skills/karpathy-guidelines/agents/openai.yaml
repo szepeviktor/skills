@@ -1,0 +1,4 @@
+interface:
+  display_name: "Karpathy Guidelines"
+  short_description: "Simple, focused coding and verifiable results"
+  default_prompt: "Use $karpathy-guidelines when writing, reviewing, or refactoring code."

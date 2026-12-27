@@ -8,6 +8,12 @@
     },
     "plugins": [
         {
+            "name": "karpathy-guidelines",
+            "source": "./skills/karpathy-guidelines",
+            "description": "Guidelines for simple, focused coding with clear assumptions and verifiable results.",
+            "version": "1.0.0"
+        },
+        {
             "name": "business-owner-review",
             "source": "./skills/business-owner-review",
             "description": "Business owner review for revenue, trust, conversion, support burden, and operational risk.",
